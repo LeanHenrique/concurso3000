@@ -1,7 +1,7 @@
 package br.gabarito;
 import android.app.*;import android.content.Intent;import android.graphics.*;import android.graphics.drawable.GradientDrawable;import android.os.*;import android.view.*;import android.widget.*;
 public class Lembretes extends Activity{
- static final int TINTA=0xFF191A22,CANETA=0xFF2340C4,ROSA=0xFFE2DFD9,CLARO=0xFFE8EBFB,FUNDO=0xFFF7F5F2;
+ static final int TINTA=0xFF0B1A13,CANETA=0xFF0A6B3D,ROSA=0xFFD5E1DA,CLARO=0xFFDCF5E5,FUNDO=0xFFF2F7F4;
  float den;
  int px(int v){return Math.round(v*den);}
  GradientDrawable forma(int cor,int raio,int borda){GradientDrawable g=new GradientDrawable();g.setColor(cor);g.setCornerRadius(px(raio));if(borda!=0)g.setStroke(px(1),borda);return g;}
@@ -11,9 +11,9 @@ public class Lembretes extends Activity{
  LinearLayout.LayoutParams lp(int w,float peso,int topo,int dir){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(w,-2,peso);p.topMargin=px(topo);p.rightMargin=px(dir);return p;}
  protected void onCreate(Bundle b){super.onCreate(b);den=getResources().getDisplayMetrics().density;
   LinearLayout raiz=caixa(1);raiz.setBackgroundColor(FUNDO);
-  TextView tit=texto("Lembretes",22,-1,true);tit.setBackgroundColor(0xFF141D4A);tit.setPadding(px(20),px(20),px(20),px(20));raiz.addView(tit,lp(-1,0,0,0));
+  TextView tit=texto("Lembretes",22,-1,true);tit.setBackgroundColor(0xFF07120E);tit.setPadding(px(20),px(20),px(20),px(20));raiz.addView(tit,lp(-1,0,0,0));
   LinearLayout c=caixa(1);c.setPadding(px(20),px(4),px(20),px(32));raiz.addView(c,lp(-1,0,0,0));
-  c.addView(texto("O celular avisa mesmo com o aplicativo fechado.",15,0xFF5F606C,false),lp(-1,0,14,0));
+  c.addView(texto("O celular avisa mesmo com o aplicativo fechado.",15,0xFF51635A,false),lp(-1,0,14,0));
   for(int i=0;i<Util.N;i++)c.addView(lembrete(i),lp(-1,0,12,0));
   ScrollView s=new ScrollView(this);s.setFillViewport(true);s.setBackgroundColor(FUNDO);s.addView(raiz);setContentView(s);
   Util.agenda(this);}

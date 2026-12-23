@@ -3,7 +3,7 @@ import android.app.*;import android.content.*;import android.net.Uri;import andr
 /** Mostra o sistema que vem dentro do próprio APK. A internet só é usada para sincronizar. */
 public class Main extends Activity{
  static final String BASE="https://app.concurso3000.local/";WebView w;ValueCallback<Uri[]> arq;String copia;
- protected void onCreate(Bundle b){super.onCreate(b);w=new WebView(this);w.setBackgroundColor(0xFF141D4A);setContentView(w);
+ protected void onCreate(Bundle b){super.onCreate(b);w=new WebView(this);w.setBackgroundColor(0xFF07120E);setContentView(w);
   WebSettings s=w.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMediaPlaybackRequiresUserGesture(false);s.setTextZoom(100);
   w.addJavascriptInterface(new Ponte(),"Android");
   w.setWebViewClient(new WebViewClient(){

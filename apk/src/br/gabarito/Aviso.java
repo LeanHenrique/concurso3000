@@ -6,7 +6,7 @@ public class Aviso extends BroadcastReceiver{
   String t,x;if(b){android.content.SharedPreferences s=Util.p(c);t=s.getString("tit","Bloco conclu\u00eddo");x=s.getString("txt","");s.edit().remove("fim").apply();}
   else{t=Util.NOME[id];x=Util.TXT[id];}
   NotificationManager n=(NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);String ch=b?"bloco":"lembrete";Uri som=RingtoneManager.getDefaultUri(b?RingtoneManager.TYPE_ALARM:RingtoneManager.TYPE_NOTIFICATION);
-  Notification.Builder k=new Notification.Builder(c).setSmallIcon(R.drawable.sino).setColor(0xFF2340C4).setContentTitle(t).setContentText(x).setAutoCancel(true).setContentIntent(PendingIntent.getActivity(c,20,Util.abrir(c),PendingIntent.FLAG_UPDATE_CURRENT|Util.IMUT));
+  Notification.Builder k=new Notification.Builder(c).setSmallIcon(R.drawable.sino).setColor(0xFF0A6B3D).setContentTitle(t).setContentText(x).setAutoCancel(true).setContentIntent(PendingIntent.getActivity(c,20,Util.abrir(c),PendingIntent.FLAG_UPDATE_CURRENT|Util.IMUT));
   // canais de notificação (Android 8+), por reflexão: a biblioteca usada na compilação é anterior
   if(Build.VERSION.SDK_INT>=26)try{Class<?> C=Class.forName("android.app.NotificationChannel");Object o=C.getConstructor(String.class,CharSequence.class,int.class).newInstance(ch,b?"Fim do bloco":"Lembretes de estudo",4);
    AudioAttributes aa=new AudioAttributes.Builder().setUsage(b?AudioAttributes.USAGE_ALARM:AudioAttributes.USAGE_NOTIFICATION).build();
