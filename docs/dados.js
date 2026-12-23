@@ -5,7 +5,7 @@ const K='c3000.dados',KC='c3000.conta',A=window.Android,$=s=>document.querySelec
 const le=(k,p)=>{try{return JSON.parse(localStorage.getItem(k))??p}catch{return p}};
 let D=le(K,{}),conta=le(KC,null),ouv=[],pronto=false,sujo=false,rodando=null,estado='local',ultimo=0,erro='',tent=0,tm;
 const salva=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch{muda('erro','O armazenamento do aparelho está cheio. Baixe uma cópia de segurança.')}};
-const COLS=['disciplinas','tarefas','sessoes','concursos','radar','config','materiais'];
+const COLS=['disciplinas','tarefas','sessoes','concursos','radar','config','materiais','cartoes'];
 // cada assunto é um registro próprio: estudar assuntos diferentes em dois aparelhos não gera conflito
 const vivo=k=>D[k]&&D[k].d!==null;
 function monta(c){const o={};for(const k in D)if(vivo(k)){const p=k.split('/');if(p[0]==c&&p.length==2)o[p[1]]=c=='disciplinas'?{...D[k].d,assuntos:{}}:D[k].d}
