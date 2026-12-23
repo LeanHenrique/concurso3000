@@ -3,8 +3,8 @@
  "short_name": "Concurso 3000",
  "start_url": "./",
  "display": "standalone",
- "background_color": "#141d4a",
- "theme_color": "#141d4a",
+ "background_color": "#07120e",
+ "theme_color": "#07120e",
  "lang": "pt-BR",
  "icons": [
   {
@@ -15,8 +15,13 @@
   {
    "src": "icone512.png",
    "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "atalho.png",
+   "sizes": "512x512",
    "type": "image/png",
-   "purpose": "any maskable"
+   "purpose": "maskable"
   }
  ]
 }
